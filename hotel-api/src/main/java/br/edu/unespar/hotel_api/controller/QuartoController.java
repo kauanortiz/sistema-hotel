@@ -2,6 +2,7 @@ package br.edu.unespar.hotel_api.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import br.edu.unespar.hotel_api.model.Disponibilidade;
 import br.edu.unespar.hotel_api.model.Quarto;
 import br.edu.unespar.hotel_api.model.Tipo;
+import br.edu.unespar.hotel_api.model.TipoTarifa;
 import br.edu.unespar.hotel_api.service.QuartoService;
 
 @RestController
@@ -70,4 +72,13 @@ public class QuartoController {
 		return service.consultar(tipo, valorMaximo, disponibilidade);
 	}
 	
+	@GetMapping("/{id}/preco")
+	public ResponseEntity<Double> calcularPreco(
+			@PathVariable Long id,
+			@RequestParam int dias,
+			@RequestParam(defaultValue = "NORMAL") TipoTarifa tipoTarifa){
+		double valorTotal = service.calcularPreco(id, dias, tipoTarifa);
+		
+		return ResponseEntity.ok(valorTotal);
+	}
 }

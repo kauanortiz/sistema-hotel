@@ -2,19 +2,25 @@ package br.edu.unespar.hotel_api.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import br.edu.unespar.hotel_api.model.*;
+import br.edu.unespar.hotel_api.strategy.EstrategiaPreco;
 
 @Service
 public class QuartoService {
 
 	private final List<Quarto> quartos = new ArrayList<>();
 	private long proxId = 1;
+	private final Map<String, EstrategiaPreco> estrategias;
 	
-	public QuartoService() {
+	public QuartoService(Map<String, EstrategiaPreco> estrategias) {
+		this.estrategias = estrategias;
 		
 		quartos.add(new Quarto(
 				proxId++,
@@ -98,8 +104,17 @@ public class QuartoService {
 			filtro = filtro.and(q -> q.getDisponibilidade() == disponibilidade);
 		}
 		
-		return quartos.stream().filter(filtro).toList();
-				
+		return quartos.stream().filter(filtro).toList();			
+	}
+	
+	public double calcularPreco(Long id, int dias, TipoTarifa tipoTarifa) {
+		Quarto quarto = quartos.stream().filter(q -> q.getId() == id)
+				.findFirst().orElseThrow(
+						() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Quarto não encontrado."));
+		
+		EstrategiaPreco estrategia = estrategias.get(tipoTarifa.name());
+		
+		return estrategia.calcular(dias, quarto.getValorDiaria());
 	}
 	
 }
