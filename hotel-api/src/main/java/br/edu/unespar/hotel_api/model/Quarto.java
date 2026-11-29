@@ -8,6 +8,7 @@ public class Quarto {
 	private int numero;
 	private double valorDiaria;
 	private Tipo tipo;
+	private Disponibilidade disponibilidade;
 	
 	public Quarto(Long id, int numero, double valorDiaria, Tipo tipo) {
 		this.id = id;
@@ -47,4 +48,13 @@ public class Quarto {
 	public void setTipo(Tipo tipo) {
 		this.tipo = tipo;
 	}
+
+	public Disponibilidade getDisponibilidade() {
+		return disponibilidade;
+	}
+
+	public void setDisponibilidade(Disponibilidade disponibilidade) {
+		this.disponibilidade = disponibilidade;
+	}
+	
 }
