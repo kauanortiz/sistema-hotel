@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.edu.unespar.hotel_api.model.Disponibilidade;
 import br.edu.unespar.hotel_api.model.Quarto;
 import br.edu.unespar.hotel_api.model.Tipo;
 import br.edu.unespar.hotel_api.service.QuartoService;
@@ -54,6 +55,19 @@ public class QuartoController {
 	@GetMapping("/tipo")
 	public List<Quarto> buscarPorTipo(@RequestParam Tipo tipo){
 		return service.buscarPorTipo(tipo);
+	}
+	
+	@GetMapping("/disponibilidade/{disponibilidade}")
+	public List<Quarto> buscarPorDisponibilidade(@PathVariable Disponibilidade disponibilidade){
+		return service.buscarPorDisponibilidade(disponibilidade);
+	}
+	
+	@GetMapping("/consulta")
+	public List<Quarto> consultar(
+			@RequestParam(required = false) Tipo tipo,
+			@RequestParam(required = false) Double valorMaximo,
+			@RequestParam(required = false) Disponibilidade disponibilidade){
+		return service.consultar(tipo, valorMaximo, disponibilidade);
 	}
 	
 }

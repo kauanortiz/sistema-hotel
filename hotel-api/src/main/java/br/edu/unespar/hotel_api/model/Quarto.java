@@ -1,7 +1,5 @@
 package br.edu.unespar.hotel_api.model;
 
-import org.springframework.web.bind.annotation.GetMapping;
-
 public class Quarto {
 
 	private Long id;
@@ -10,11 +8,12 @@ public class Quarto {
 	private Tipo tipo;
 	private Disponibilidade disponibilidade;
 	
-	public Quarto(Long id, int numero, double valorDiaria, Tipo tipo) {
+	public Quarto(Long id, int numero, double valorDiaria, Tipo tipo, Disponibilidade disponibilidade) {
 		this.id = id;
 		this.numero = numero;
 		this.valorDiaria = valorDiaria;
 		this.tipo = tipo;
+		this.disponibilidade = disponibilidade;
 	}
 
 	public Long getId() {

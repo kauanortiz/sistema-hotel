@@ -2,6 +2,7 @@ package br.edu.unespar.hotel_api.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 import org.springframework.stereotype.Service;
 
@@ -19,13 +20,15 @@ public class QuartoService {
 				proxId++,
 				101,
 				180.0,
-				Tipo.SIMPLES));
+				Tipo.SIMPLES,
+				Disponibilidade.DISPONIVEL));
 		
 		quartos.add(new Quarto(
 				proxId++,
 				102,
 				250.0,
-				Tipo.DUPLO));
+				Tipo.DUPLO,
+				Disponibilidade.OCUPADO));
 		
 	}
 	
@@ -72,6 +75,31 @@ public class QuartoService {
 		return quartos.stream()
 				.filter(q-> q.getTipo() == tipo
 				).toList();
+	}
+	
+	public List<Quarto> buscarPorDisponibilidade(Disponibilidade d){
+		return quartos.stream()
+				.filter(q -> q.getDisponibilidade() == d)
+				.toList();
+	}
+	
+	public List<Quarto> consultar(Tipo tipo, Double valorMaximo, Disponibilidade disponibilidade){
+		Predicate<Quarto> filtro = q -> true;
+		
+		if(tipo != null) {
+			filtro = filtro.and(q -> q.getTipo() == tipo);
+		}
+		
+		if(valorMaximo != null) {
+			filtro = filtro.and(q -> q.getValorDiaria() <= valorMaximo);
+		}
+		
+		if(disponibilidade != null) {
+			filtro = filtro.and(q -> q.getDisponibilidade() == disponibilidade);
+		}
+		
+		return quartos.stream().filter(filtro).toList();
+				
 	}
 	
 }
